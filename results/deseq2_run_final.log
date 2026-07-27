@@ -1,0 +1,64 @@
+[07:50:48] Loading data...
+[07:51:16] Data loaded: (941, 32807)
+[07:51:16] Building DeseqDataSet...
+[07:51:17] Running deseq2()...
+Fitting size factors...
+Using None as control genes, passed at DeseqDataSet initialization
+... done in 4.42 seconds.
+
+Fitting dispersions...
+... done in 66.50 seconds.
+
+Fitting dispersion trend curve...
+... done in 1.36 seconds.
+
+Fitting MAP dispersions...
+... done in 65.52 seconds.
+
+Fitting LFCs...
+... done in 39.13 seconds.
+
+Calculating cook's distance...
+... done in 9.53 seconds.
+
+Replacing 0 outlier genes.
+
+[07:55:29] deseq2() complete
+Running Wald tests...
+... done in 7.62 seconds.
+
+Log2 fold change & Wald test p-value: group post_illness vs sudden_healthy
+                       baseMean  log2FoldChange  ...        pvalue          padj
+ENSG00000223972.5    842.798809        0.262606  ...  1.694669e-02  3.794711e-02
+ENSG00000278267.1   1685.881342        0.323867  ...  7.097862e-08  5.598514e-07
+ENSG00000227232.5  54851.683405        0.183097  ...  8.017809e-08  6.259353e-07
+ENSG00000243485.5    243.028349       -0.351597  ...  1.084166e-01  1.836816e-01
+ENSG00000237613.2    249.599753       -0.080038  ...  7.952519e-01  8.596462e-01
+...                         ...             ...  ...           ...           ...
+ENSG00000233740.1    102.351292       -0.109660  ...  7.576984e-01  8.315782e-01
+ENSG00000228786.5    229.812367       -0.722311  ...  2.814189e-02  5.868131e-02
+ENSG00000229238.3    815.186385       -1.082167  ...  2.098527e-05  9.629660e-05
+ENSG00000231514.1    405.835129       -0.139484  ...  4.557437e-01  5.744649e-01
+ENSG00000237917.1    142.646195        0.042191  ...  9.125521e-01  9.417177e-01
+
+[32807 rows x 6 columns]
+[07:55:39] Applying LFC shrinkage...
+Fitting MAP LFCs...
+... done in 62.45 seconds.
+
+Shrunk log2 fold change & Wald test p-value: group[T.sudden_healthy]
+                       baseMean  log2FoldChange  ...        pvalue          padj
+ENSG00000223972.5    842.798809       -0.219119  ...  1.694669e-02  3.794711e-02
+ENSG00000278267.1   1685.881342       -0.310770  ...  7.097862e-08  5.598514e-07
+ENSG00000227232.5  54851.683405       -0.179375  ...  8.017809e-08  6.259353e-07
+ENSG00000243485.5    243.028349        0.174231  ...  1.084166e-01  1.836816e-01
+ENSG00000237613.2    249.599753        0.021905  ...  7.952519e-01  8.596462e-01
+...                         ...             ...  ...           ...           ...
+ENSG00000233740.1    102.351292        0.023982  ...  7.576984e-01  8.315782e-01
+ENSG00000228786.5    229.812367        0.280503  ...  2.814189e-02  5.868131e-02
+ENSG00000229238.3    815.186385        0.954196  ...  2.098527e-05  9.629660e-05
+ENSG00000231514.1    405.835129        0.071292  ...  4.557437e-01  5.744649e-01
+ENSG00000237917.1    142.646195       -0.007576  ...  9.125521e-01  9.417177e-01
+
+[32807 rows x 6 columns]
+[07:56:42] DONE. Results saved.

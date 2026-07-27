@@ -1,0 +1,54 @@
+[04:45:37] Loading data...
+[04:46:05] Data loaded: (941, 42485)
+[04:46:05] Building DeseqDataSet...
+[04:46:06] Running deseq2()...
+Fitting size factors...
+Using None as control genes, passed at DeseqDataSet initialization
+... done in 2.74 seconds.
+
+Fitting dispersions...
+... done in 65.14 seconds.
+
+Fitting dispersion trend curve...
+... done in 1.39 seconds.
+
+Fitting MAP dispersions...
+... done in 65.75 seconds.
+
+Fitting LFCs...
+... done in 62.93 seconds.
+
+Calculating cook's distance...
+... done in 89.15 seconds.
+
+Replacing 3758 outlier genes.
+
+Fitting dispersions...
+... done in 4.96 seconds.
+
+Fitting MAP dispersions...
+... done in 4.92 seconds.
+
+Fitting LFCs...
+... done in 11.79 seconds.
+
+[04:52:36] deseq2() complete
+Running Wald tests...
+... done in 7.30 seconds.
+
+Log2 fold change & Wald test p-value: group post_illness vs sudden_healthy
+                       baseMean  log2FoldChange  ...        pvalue          padj
+ENSG00000223972.5    842.798809        0.371004  ...  4.904248e-04  1.305916e-03
+ENSG00000278267.1   1685.881342        0.507290  ...  1.523642e-16  1.849875e-15
+ENSG00000227232.5  54851.683405        0.328004  ...  7.223311e-19  1.152785e-17
+ENSG00000284332.1     13.779541       -0.049219  ...  9.357508e-01           NaN
+ENSG00000243485.5    243.028349       -0.424873  ...  4.334499e-02  7.923451e-02
+...                         ...             ...  ...           ...           ...
+ENSG00000229238.3    815.186385       -0.866959  ...  4.080542e-04  1.100478e-03
+ENSG00000215506.5     42.016914       -0.570260  ...  3.335705e-01  4.474586e-01
+ENSG00000227629.1     14.513045       -0.023941  ...  9.717254e-01           NaN
+ENSG00000231514.1    405.835129       -0.585664  ...  1.401577e-03  3.460068e-03
+ENSG00000237917.1    142.646195       -0.271270  ...  4.633671e-01  5.790918e-01
+
+[42485 rows x 6 columns]
+[04:52:58] DONE. Results saved.

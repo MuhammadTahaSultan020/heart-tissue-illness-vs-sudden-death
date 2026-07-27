@@ -1,0 +1,20 @@
+# Large raw/intermediate data - regenerate via scripts, not tracked
+data/heart_rse.rds
+data/heart_counts.csv
+data/counts_for_deseq.csv
+data/counts_filtered.csv
+data/counts_filtered_v2.csv
+data/X_features.csv
+data/X_train.csv
+data/X_test.csv
+data/normalized_log2_305genes.csv
+data/raw_counts_305genes.csv
+
+# Superseded intermediate DE results (kept: FINAL_v2 and annotated versions)
+results/deseq2_results.csv
+results/deseq2_results_shrunk.csv
+results/significant_genes.csv
+results/significant_genes_v2_corrected.csv
+results/significant_genes_final.csv
+results/significant_genes_FINAL.csv
+.pybiomart.sqlite

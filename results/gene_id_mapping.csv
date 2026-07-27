@@ -1,0 +1,300 @@
+Gene stable ID,Gene name,Gene type,Gene description
+ENSG00000004939,SLC4A1,protein_coding,solute carrier family 4 member 1 (Diego blood group) [Source:HGNC Symbol;Acc:HGNC:11027]
+ENSG00000006016,CRLF1,protein_coding,cytokine receptor like factor 1 [Source:HGNC Symbol;Acc:HGNC:2364]
+ENSG00000006128,TAC1,protein_coding,tachykinin precursor 1 [Source:HGNC Symbol;Acc:HGNC:11517]
+ENSG00000008394,MGST1,protein_coding,microsomal glutathione S-transferase 1 [Source:HGNC Symbol;Acc:HGNC:7061]
+ENSG00000015520,NPC1L1,protein_coding,NPC1 like intracellular cholesterol transporter 1 [Source:HGNC Symbol;Acc:HGNC:7898]
+ENSG00000016490,CLCA1,protein_coding,chloride channel accessory 1 [Source:HGNC Symbol;Acc:HGNC:2015]
+ENSG00000018280,SLC11A1,protein_coding,solute carrier family 11 member 1 [Source:HGNC Symbol;Acc:HGNC:10907]
+ENSG00000047457,CP,protein_coding,ceruloplasmin [Source:HGNC Symbol;Acc:HGNC:2295]
+ENSG00000060718,COL11A1,protein_coding,collagen type XI alpha 1 chain [Source:HGNC Symbol;Acc:HGNC:2186]
+ENSG00000064886,CHI3L2,protein_coding,chitinase 3 like 2 [Source:HGNC Symbol;Acc:HGNC:1933]
+ENSG00000074410,CA12,protein_coding,carbonic anhydrase 12 [Source:HGNC Symbol;Acc:HGNC:1371]
+ENSG00000075702,WDR62,protein_coding,WD repeat domain 62 [Source:HGNC Symbol;Acc:HGNC:24502]
+ENSG00000086506,HBQ1,protein_coding,hemoglobin subunit theta 1 [Source:HGNC Symbol;Acc:HGNC:4833]
+ENSG00000091138,SLC26A3,protein_coding,solute carrier family 26 member 3 [Source:HGNC Symbol;Acc:HGNC:3018]
+ENSG00000092054,MYH7,protein_coding,myosin heavy chain 7 [Source:HGNC Symbol;Acc:HGNC:7577]
+ENSG00000092295,TGM1,protein_coding,transglutaminase 1 [Source:HGNC Symbol;Acc:HGNC:11777]
+ENSG00000100593,ISM2,protein_coding,isthmin 2 [Source:HGNC Symbol;Acc:HGNC:23176]
+ENSG00000101670,LIPG,protein_coding,"lipase G, endothelial type [Source:HGNC Symbol;Acc:HGNC:6623]"
+ENSG00000101680,LAMA1,protein_coding,laminin subunit alpha 1 [Source:HGNC Symbol;Acc:HGNC:6481]
+ENSG00000103184,SEC14L5,protein_coding,SEC14 like lipid binding 5 [Source:HGNC Symbol;Acc:HGNC:29032]
+ENSG00000103313,MEFV,protein_coding,"MEFV innate immunity regulator, pyrin [Source:HGNC Symbol;Acc:HGNC:6998]"
+ENSG00000104332,SFRP1,protein_coding,secreted frizzled related protein 1 [Source:HGNC Symbol;Acc:HGNC:10776]
+ENSG00000104918,RETN,protein_coding,resistin [Source:HGNC Symbol;Acc:HGNC:20389]
+ENSG00000105219,CCNP,protein_coding,cyclin P [Source:HGNC Symbol;Acc:HGNC:25805]
+ENSG00000105388,CEACAM5,protein_coding,CEA cell adhesion molecule 5 [Source:HGNC Symbol;Acc:HGNC:1817]
+ENSG00000107159,CA9,protein_coding,carbonic anhydrase 9 [Source:HGNC Symbol;Acc:HGNC:1383]
+ENSG00000107165,TYRP1,protein_coding,tyrosinase related protein 1 [Source:HGNC Symbol;Acc:HGNC:12450]
+ENSG00000109193,SULT1E1,protein_coding,sulfotransferase family 1E member 1 [Source:HGNC Symbol;Acc:HGNC:11377]
+ENSG00000109991,P2RX3,protein_coding,purinergic receptor P2X 3 [Source:HGNC Symbol;Acc:HGNC:8534]
+ENSG00000110484,SCGB2A2,protein_coding,secretoglobin family 2A member 2 [Source:HGNC Symbol;Acc:HGNC:7050]
+ENSG00000110680,CALCA,protein_coding,calcitonin related polypeptide alpha [Source:HGNC Symbol;Acc:HGNC:1437]
+ENSG00000111245,MYL2,protein_coding,myosin light chain 2 [Source:HGNC Symbol;Acc:HGNC:7583]
+ENSG00000113396,SLC27A6,protein_coding,solute carrier family 27 member 6 [Source:HGNC Symbol;Acc:HGNC:11000]
+ENSG00000115353,TACR1,protein_coding,tachykinin receptor 1 [Source:HGNC Symbol;Acc:HGNC:11526]
+ENSG00000115590,IL1R2,protein_coding,interleukin 1 receptor type 2 [Source:HGNC Symbol;Acc:HGNC:5994]
+ENSG00000115602,IL1RL1,protein_coding,interleukin 1 receptor like 1 [Source:HGNC Symbol;Acc:HGNC:5998]
+ENSG00000115665,SLC5A7,protein_coding,solute carrier family 5 member 7 [Source:HGNC Symbol;Acc:HGNC:14025]
+ENSG00000118194,TNNT2,protein_coding,"troponin T2, cardiac type [Source:HGNC Symbol;Acc:HGNC:11949]"
+ENSG00000118432,CNR1,protein_coding,cannabinoid receptor 1 [Source:HGNC Symbol;Acc:HGNC:2159]
+ENSG00000118520,ARG1,protein_coding,arginase 1 [Source:HGNC Symbol;Acc:HGNC:663]
+ENSG00000118849,RARRES1,protein_coding,retinoic acid receptor responder 1 [Source:HGNC Symbol;Acc:HGNC:9867]
+ENSG00000118972,FGF23,protein_coding,fibroblast growth factor 23 [Source:HGNC Symbol;Acc:HGNC:3680]
+ENSG00000119535,CSF3R,protein_coding,colony stimulating factor 3 receptor [Source:HGNC Symbol;Acc:HGNC:2439]
+ENSG00000123405,NFE2,protein_coding,"nuclear factor, erythroid 2 [Source:HGNC Symbol;Acc:HGNC:7780]"
+ENSG00000123977,DAW1,protein_coding,dynein assembly factor with WD repeats 1 [Source:HGNC Symbol;Acc:HGNC:26383]
+ENSG00000124102,PI3,protein_coding,peptidase inhibitor 3 [Source:HGNC Symbol;Acc:HGNC:8947]
+ENSG00000124107,SLPI,protein_coding,secretory leukocyte peptidase inhibitor [Source:HGNC Symbol;Acc:HGNC:11092]
+ENSG00000124875,CXCL6,protein_coding,C-X-C motif chemokine ligand 6 [Source:HGNC Symbol;Acc:HGNC:10643]
+ENSG00000124935,SCGB1D2,protein_coding,secretoglobin family 1D member 2 [Source:HGNC Symbol;Acc:HGNC:18396]
+ENSG00000125735,TNFSF14,protein_coding,TNF superfamily member 14 [Source:HGNC Symbol;Acc:HGNC:11930]
+ENSG00000125740,FOSB,protein_coding,"FosB proto-oncogene, AP-1 transcription factor subunit [Source:HGNC Symbol;Acc:HGNC:3797]"
+ENSG00000125965,GDF5,protein_coding,growth differentiation factor 5 [Source:HGNC Symbol;Acc:HGNC:4220]
+ENSG00000126353,CCR7,protein_coding,C-C motif chemokine receptor 7 [Source:HGNC Symbol;Acc:HGNC:1608]
+ENSG00000127129,EDN2,protein_coding,endothelin 2 [Source:HGNC Symbol;Acc:HGNC:3177]
+ENSG00000128422,KRT17,protein_coding,keratin 17 [Source:HGNC Symbol;Acc:HGNC:6427]
+ENSG00000128965,CHAC1,protein_coding,ChaC glutathione specific gamma-glutamylcyclotransferase 1 [Source:HGNC Symbol;Acc:HGNC:28680]
+ENSG00000129988,LBP,protein_coding,lipopolysaccharide binding protein [Source:HGNC Symbol;Acc:HGNC:6517]
+ENSG00000131386,GALNT15,protein_coding,polypeptide N-acetylgalactosaminyltransferase 15 [Source:HGNC Symbol;Acc:HGNC:21531]
+ENSG00000132693,CRP,protein_coding,C-reactive protein [Source:HGNC Symbol;Acc:HGNC:2367]
+ENSG00000133048,CHI3L1,protein_coding,chitinase 3 like 1 [Source:HGNC Symbol;Acc:HGNC:1932]
+ENSG00000133742,CA1,protein_coding,carbonic anhydrase 1 [Source:HGNC Symbol;Acc:HGNC:1368]
+ENSG00000135127,BICDL1,protein_coding,BICD family like cargo adaptor 1 [Source:HGNC Symbol;Acc:HGNC:28095]
+ENSG00000135245,HILPDA,protein_coding,hypoxia inducible lipid droplet associated [Source:HGNC Symbol;Acc:HGNC:28859]
+ENSG00000137558,PI15,protein_coding,peptidase inhibitor 15 [Source:HGNC Symbol;Acc:HGNC:8946]
+ENSG00000137757,CASP5,protein_coding,caspase 5 [Source:HGNC Symbol;Acc:HGNC:1506]
+ENSG00000140379,BCL2A1,protein_coding,BCL2 related protein A1 [Source:HGNC Symbol;Acc:HGNC:991]
+ENSG00000140465,CYP1A1,protein_coding,cytochrome P450 family 1 subfamily A member 1 [Source:HGNC Symbol;Acc:HGNC:2595]
+ENSG00000140557,ST8SIA2,protein_coding,"ST8 alpha-N-acetyl-neuraminide alpha-2,8-sialyltransferase 2 [Source:HGNC Symbol;Acc:HGNC:10870]"
+ENSG00000142182,DNMT3L,protein_coding,DNA methyltransferase 3 like [Source:HGNC Symbol;Acc:HGNC:2980]
+ENSG00000142449,FBN3,protein_coding,fibrillin 3 [Source:HGNC Symbol;Acc:HGNC:18794]
+ENSG00000142512,SIGLEC10,protein_coding,sialic acid binding Ig like lectin 10 [Source:HGNC Symbol;Acc:HGNC:15620]
+ENSG00000143546,S100A8,protein_coding,S100 calcium binding protein A8 [Source:HGNC Symbol;Acc:HGNC:10498]
+ENSG00000146453,PNLDC1,protein_coding,PARN like ribonuclease domain containing exonuclease 1 [Source:HGNC Symbol;Acc:HGNC:21185]
+ENSG00000146678,IGFBP1,protein_coding,insulin like growth factor binding protein 1 [Source:HGNC Symbol;Acc:HGNC:5469]
+ENSG00000147697,GSDMC,protein_coding,gasdermin C [Source:HGNC Symbol;Acc:HGNC:7151]
+ENSG00000147872,PLIN2,protein_coding,perilipin 2 [Source:HGNC Symbol;Acc:HGNC:248]
+ENSG00000151365,THRSP,protein_coding,thyroid hormone responsive [Source:HGNC Symbol;Acc:HGNC:11800]
+ENSG00000152463,OLAH,protein_coding,oleoyl-ACP hydrolase [Source:HGNC Symbol;Acc:HGNC:25625]
+ENSG00000153820,SPHKAP,protein_coding,"SPHK1 interactor, AKAP domain containing [Source:HGNC Symbol;Acc:HGNC:30619]"
+ENSG00000154415,PPP1R3A,protein_coding,protein phosphatase 1 regulatory subunit 3A [Source:HGNC Symbol;Acc:HGNC:9291]
+ENSG00000158008,EXTL1,protein_coding,exostosin like glycosyltransferase 1 [Source:HGNC Symbol;Acc:HGNC:3515]
+ENSG00000158481,CD1C,protein_coding,CD1c molecule [Source:HGNC Symbol;Acc:HGNC:1636]
+ENSG00000158488,CD1E,protein_coding,CD1e molecule [Source:HGNC Symbol;Acc:HGNC:1638]
+ENSG00000158578,ALAS2,protein_coding,5'-aminolevulinate synthase 2 [Source:HGNC Symbol;Acc:HGNC:397]
+ENSG00000159251,ACTC1,protein_coding,actin alpha cardiac muscle 1 [Source:HGNC Symbol;Acc:HGNC:143]
+ENSG00000161270,NPHS1,protein_coding,"NPHS1 adhesion molecule, nephrin [Source:HGNC Symbol;Acc:HGNC:7908]"
+ENSG00000162630,B3GALT2,protein_coding,"beta-1,3-galactosyltransferase 2 [Source:HGNC Symbol;Acc:HGNC:917]"
+ENSG00000162687,KCNT2,protein_coding,potassium sodium-activated channel subfamily T member 2 [Source:HGNC Symbol;Acc:HGNC:18866]
+ENSG00000162722,TRIM58,protein_coding,tripartite motif containing 58 [Source:HGNC Symbol;Acc:HGNC:24150]
+ENSG00000162747,FCGR3B,protein_coding,Fc gamma receptor IIIb [Source:HGNC Symbol;Acc:HGNC:3620]
+ENSG00000163221,S100A12,protein_coding,S100 calcium binding protein A12 [Source:HGNC Symbol;Acc:HGNC:10489]
+ENSG00000163421,PROK2,protein_coding,prokineticin 2 [Source:HGNC Symbol;Acc:HGNC:18455]
+ENSG00000163435,ELF3,protein_coding,E74 like ETS transcription factor 3 [Source:HGNC Symbol;Acc:HGNC:3318]
+ENSG00000163464,CXCR1,protein_coding,C-X-C motif chemokine receptor 1 [Source:HGNC Symbol;Acc:HGNC:6026]
+ENSG00000163638,ADAMTS9,protein_coding,ADAM metallopeptidase with thrombospondin type 1 motif 9 [Source:HGNC Symbol;Acc:HGNC:13202]
+ENSG00000163661,PTX3,protein_coding,pentraxin 3 [Source:HGNC Symbol;Acc:HGNC:9692]
+ENSG00000163736,PPBP,protein_coding,pro-platelet basic protein [Source:HGNC Symbol;Acc:HGNC:9240]
+ENSG00000163737,PF4,protein_coding,platelet factor 4 [Source:HGNC Symbol;Acc:HGNC:8861]
+ENSG00000163958,ZDHHC19,protein_coding,zDHHC palmitoyltransferase 19 [Source:HGNC Symbol;Acc:HGNC:20713]
+ENSG00000163993,S100P,protein_coding,S100 calcium binding protein P [Source:HGNC Symbol;Acc:HGNC:10504]
+ENSG00000164093,PITX2,protein_coding,paired like homeodomain 2 [Source:HGNC Symbol;Acc:HGNC:9005]
+ENSG00000164647,STEAP1,protein_coding,STEAP family member 1 [Source:HGNC Symbol;Acc:HGNC:11378]
+ENSG00000164694,FNDC1,protein_coding,fibronectin type III domain containing 1 [Source:HGNC Symbol;Acc:HGNC:21184]
+ENSG00000164761,TNFRSF11B,protein_coding,TNF receptor superfamily member 11b [Source:HGNC Symbol;Acc:HGNC:11909]
+ENSG00000165215,CLDN3,protein_coding,claudin 3 [Source:HGNC Symbol;Acc:HGNC:2045]
+ENSG00000165731,RET,protein_coding,ret proto-oncogene [Source:HGNC Symbol;Acc:HGNC:9967]
+ENSG00000166111,SVOP,protein_coding,SV2 related protein [Source:HGNC Symbol;Acc:HGNC:25417]
+ENSG00000166415,WDR72,protein_coding,WD repeat domain 72 [Source:HGNC Symbol;Acc:HGNC:26790]
+ENSG00000166426,CRABP1,protein_coding,cellular retinoic acid binding protein 1 [Source:HGNC Symbol;Acc:HGNC:2338]
+ENSG00000166923,GREM1,protein_coding,"gremlin 1, DAN family BMP antagonist [Source:HGNC Symbol;Acc:HGNC:2001]"
+ENSG00000167580,AQP2,protein_coding,aquaporin 2 [Source:HGNC Symbol;Acc:HGNC:634]
+ENSG00000169851,PCDH7,protein_coding,protocadherin 7 [Source:HGNC Symbol;Acc:HGNC:8659]
+ENSG00000169876,MUC17,protein_coding,"mucin 17, cell surface associated [Source:HGNC Symbol;Acc:HGNC:16800]"
+ENSG00000169933,FRMPD4,protein_coding,FERM and PDZ domain containing 4 [Source:HGNC Symbol;Acc:HGNC:29007]
+ENSG00000170044,ZPLD1,protein_coding,zona pellucida like domain containing 1 [Source:HGNC Symbol;Acc:HGNC:27022]
+ENSG00000171243,SOSTDC1,protein_coding,sclerostin domain containing 1 [Source:HGNC Symbol;Acc:HGNC:21748]
+ENSG00000171551,ECEL1,protein_coding,endothelin converting enzyme like 1 [Source:HGNC Symbol;Acc:HGNC:3147]
+ENSG00000172209,GPR22,protein_coding,G protein-coupled receptor 22 [Source:HGNC Symbol;Acc:HGNC:4477]
+ENSG00000172551,MUCL1,protein_coding,mucin like 1 [Source:HGNC Symbol;Acc:HGNC:30588]
+ENSG00000173110,HSPA6,protein_coding,heat shock protein family A (Hsp70) member 6 [Source:HGNC Symbol;Acc:HGNC:5239]
+ENSG00000173227,SYT12,protein_coding,synaptotagmin 12 [Source:HGNC Symbol;Acc:HGNC:18381]
+ENSG00000174611,KY,protein_coding,kyphoscoliosis peptidase [Source:HGNC Symbol;Acc:HGNC:26576]
+ENSG00000175426,PCSK1,protein_coding,proprotein convertase subtilisin/kexin type 1 [Source:HGNC Symbol;Acc:HGNC:8743]
+ENSG00000175868,CALCB,protein_coding,calcitonin related polypeptide beta [Source:HGNC Symbol;Acc:HGNC:1438]
+ENSG00000175946,KLHL38,protein_coding,kelch like family member 38 [Source:HGNC Symbol;Acc:HGNC:34435]
+ENSG00000176387,HSD11B2,protein_coding,hydroxysteroid 11-beta dehydrogenase 2 [Source:HGNC Symbol;Acc:HGNC:5209]
+ENSG00000179639,FCER1A,protein_coding,Fc epsilon receptor Ia [Source:HGNC Symbol;Acc:HGNC:3609]
+ENSG00000180772,AGTR2,protein_coding,angiotensin II receptor type 2 [Source:HGNC Symbol;Acc:HGNC:338]
+ENSG00000180785,OR51E1,protein_coding,olfactory receptor family 51 subfamily E member 1 [Source:HGNC Symbol;Acc:HGNC:15194]
+ENSG00000181143,MUC16,protein_coding,"mucin 16, cell surface associated [Source:HGNC Symbol;Acc:HGNC:15582]"
+ENSG00000182132,KCNIP1,protein_coding,potassium voltage-gated channel interacting protein 1 [Source:HGNC Symbol;Acc:HGNC:15521]
+ENSG00000182782,HCAR2,protein_coding,hydroxycarboxylic acid receptor 2 [Source:HGNC Symbol;Acc:HGNC:24827]
+ENSG00000182885,ADGRG3,protein_coding,adhesion G protein-coupled receptor G3 [Source:HGNC Symbol;Acc:HGNC:13728]
+ENSG00000183019,MCEMP1,protein_coding,mast cell expressed membrane protein 1 [Source:HGNC Symbol;Acc:HGNC:27291]
+ENSG00000185105,MYADML2,protein_coding,myeloid associated differentiation marker like 2 [Source:HGNC Symbol;Acc:HGNC:34548]
+ENSG00000185974,GRK1,protein_coding,G protein-coupled receptor kinase 1 [Source:HGNC Symbol;Acc:HGNC:10013]
+ENSG00000186191,BPIFB4,protein_coding,BPI fold containing family B member 4 [Source:HGNC Symbol;Acc:HGNC:16179]
+ENSG00000186335,SLC36A2,protein_coding,solute carrier family 36 member 2 [Source:HGNC Symbol;Acc:HGNC:18762]
+ENSG00000186431,FCAR,protein_coding,Fc alpha receptor [Source:HGNC Symbol;Acc:HGNC:3608]
+ENSG00000187116,LILRA5,protein_coding,leukocyte immunoglobulin like receptor A5 [Source:HGNC Symbol;Acc:HGNC:16309]
+ENSG00000187922,LCN10,protein_coding,lipocalin 10 [Source:HGNC Symbol;Acc:HGNC:20892]
+ENSG00000188257,PLA2G2A,protein_coding,phospholipase A2 group IIA [Source:HGNC Symbol;Acc:HGNC:9031]
+ENSG00000188536,HBA2,protein_coding,hemoglobin subunit alpha 2 [Source:HGNC Symbol;Acc:HGNC:4824]
+ENSG00000188730,VWC2,protein_coding,von Willebrand factor C domain containing 2 [Source:HGNC Symbol;Acc:HGNC:30200]
+ENSG00000188848,BEND4,protein_coding,BEN domain containing 4 [Source:HGNC Symbol;Acc:HGNC:23815]
+ENSG00000196353,CPNE4,protein_coding,copine 4 [Source:HGNC Symbol;Acc:HGNC:2317]
+ENSG00000196565,HBG2,protein_coding,hemoglobin subunit gamma 2 [Source:HGNC Symbol;Acc:HGNC:4832]
+ENSG00000197249,SERPINA1,protein_coding,serpin family A member 1 [Source:HGNC Symbol;Acc:HGNC:8941]
+ENSG00000197406,DIO3,protein_coding,iodothyronine deiodinase 3 [Source:HGNC Symbol;Acc:HGNC:2885]
+ENSG00000197415,VEPH1,protein_coding,ventricular zone expressed PH domain containing 1 [Source:HGNC Symbol;Acc:HGNC:25735]
+ENSG00000198535,C2CD4A,protein_coding,C2 calcium dependent domain containing 4A [Source:HGNC Symbol;Acc:HGNC:33627]
+ENSG00000198759,EGFL6,protein_coding,EGF like domain multiple 6 [Source:HGNC Symbol;Acc:HGNC:3235]
+ENSG00000198785,GRIN3A,protein_coding,glutamate ionotropic receptor NMDA type subunit 3A [Source:HGNC Symbol;Acc:HGNC:16767]
+ENSG00000198812,LRRC10,protein_coding,leucine rich repeat containing 10 [Source:HGNC Symbol;Acc:HGNC:20264]
+ENSG00000199133,MIRLET7D,miRNA,microRNA let-7d [Source:HGNC Symbol;Acc:HGNC:31481]
+ENSG00000200281,RNU6-624P,snRNA,"RNA, U6 small nuclear 624, pseudogene [Source:HGNC Symbol;Acc:HGNC:47587]"
+ENSG00000202198,7SK,misc_RNA,7SK RNA [Source:RFAM;Acc:RF00100]
+ENSG00000203721,LINC00862,lncRNA,long intergenic non-protein coding RNA 862 [Source:HGNC Symbol;Acc:HGNC:21901]
+ENSG00000204003,,protein_coding,novel protein
+ENSG00000204183,GDF5-AS1,lncRNA,GDF5 antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:33435]
+ENSG00000204577,LILRB3,protein_coding,leukocyte immunoglobulin like receptor B3 [Source:HGNC Symbol;Acc:HGNC:6607]
+ENSG00000204933,CD177P1,transcribed_unprocessed_pseudogene,CD177 molecule pseudogene 1 [Source:HGNC Symbol;Acc:HGNC:34508]
+ENSG00000204936,CD177,protein_coding,CD177 molecule [Source:HGNC Symbol;Acc:HGNC:30072]
+ENSG00000205362,MT1A,protein_coding,metallothionein 1A [Source:HGNC Symbol;Acc:HGNC:7393]
+ENSG00000205716,CFAP144P2,processed_pseudogene,CFAP144 pseudogene 2 [Source:HGNC Symbol;Acc:HGNC:51331]
+ENSG00000206172,HBA1,protein_coding,hemoglobin subunit alpha 1 [Source:HGNC Symbol;Acc:HGNC:4823]
+ENSG00000206685,RNU6-1189P,snRNA,"RNA, U6 small nuclear 1189, pseudogene [Source:HGNC Symbol;Acc:HGNC:48152]"
+ENSG00000207480,Y_RNA,misc_RNA,Y RNA [Source:RFAM;Acc:RF00019]
+ENSG00000207980,MIR23A,miRNA,microRNA 23a [Source:HGNC Symbol;Acc:HGNC:31605]
+ENSG00000211594,IGKJ4,IG_J_gene,immunoglobulin kappa joining 4 [Source:HGNC Symbol;Acc:HGNC:5722]
+ENSG00000211595,IGKJ3,IG_J_gene,immunoglobulin kappa joining 3 [Source:HGNC Symbol;Acc:HGNC:5721]
+ENSG00000211653,IGLV1-40,IG_V_gene,immunoglobulin lambda variable 1-40 [Source:HGNC Symbol;Acc:HGNC:5877]
+ENSG00000211655,IGLV1-36,IG_V_gene,immunoglobulin lambda variable 1-36 [Source:HGNC Symbol;Acc:HGNC:5876]
+ENSG00000211673,IGLV3-1,IG_V_gene,immunoglobulin lambda variable 3-1 [Source:HGNC Symbol;Acc:HGNC:5896]
+ENSG00000211675,IGLC1,IG_C_gene,immunoglobulin lambda constant 1 [Source:HGNC Symbol;Acc:HGNC:5855]
+ENSG00000211899,IGHM,IG_C_gene,immunoglobulin heavy constant mu [Source:HGNC Symbol;Acc:HGNC:5541]
+ENSG00000211900,IGHJ6,IG_J_gene,immunoglobulin heavy joining 6 [Source:HGNC Symbol;Acc:HGNC:5540]
+ENSG00000211959,IGHV4-39,IG_V_gene,immunoglobulin heavy variable 4-39 [Source:HGNC Symbol;Acc:HGNC:5651]
+ENSG00000211964,IGHV3-48,IG_V_gene,immunoglobulin heavy variable 3-48 [Source:HGNC Symbol;Acc:HGNC:5606]
+ENSG00000213035,RPL23AP80,transcribed_processed_pseudogene,ribosomal protein L23a pseudogene 80 [Source:HGNC Symbol;Acc:HGNC:36956]
+ENSG00000213934,HBG1,protein_coding,hemoglobin subunit gamma 1 [Source:HGNC Symbol;Acc:HGNC:4831]
+ENSG00000214097,SMCO1,protein_coding,single-pass membrane protein with coiled-coil domains 1 [Source:HGNC Symbol;Acc:HGNC:27407]
+ENSG00000214814,FER1L6,protein_coding,fer-1 like family member 6 [Source:HGNC Symbol;Acc:HGNC:28065]
+ENSG00000221844,DPP3P2,processed_pseudogene,DPP3 pseudogene 2 [Source:HGNC Symbol;Acc:HGNC:51350]
+ENSG00000223462,,lncRNA,novel transcript
+ENSG00000223485,LINC01615,lncRNA,long intergenic non-protein coding RNA 1615 [Source:HGNC Symbol;Acc:HGNC:51898]
+ENSG00000223599,,processed_pseudogene,adipose differentiation-related protein (ADFP) pseudogene
+ENSG00000223609,HBD,protein_coding,hemoglobin subunit delta [Source:HGNC Symbol;Acc:HGNC:4829]
+ENSG00000223784,LINP1,lncRNA,lncRNA in non-homologous end joining pathway 1 [Source:HGNC Symbol;Acc:HGNC:53170]
+ENSG00000223893,GNL2P1,processed_pseudogene,G protein nucleolar 2 pseudogene 1 [Source:HGNC Symbol;Acc:HGNC:50779]
+ENSG00000223930,,lncRNA,"novel transcript, antisense to KCNMB2"
+ENSG00000224373,IGHV4-59,IG_V_gene,immunoglobulin heavy variable 4-59 [Source:HGNC Symbol;Acc:HGNC:5654]
+ENSG00000224397,PELATON,lncRNA,plaque enriched lncRNA in atherosclerotic and inflammatory bowel macrophage regulation [Source:HGNC Symbol;Acc:HGNC:50328]
+ENSG00000224568,LINC01886,lncRNA,long intergenic non-protein coding RNA 1886 [Source:HGNC Symbol;Acc:HGNC:52705]
+ENSG00000224904,SBF1P2,processed_pseudogene,SBF1 pseudogene 2 [Source:HGNC Symbol;Acc:HGNC:54552]
+ENSG00000224920,TACC1P1,unprocessed_pseudogene,transforming acidic coiled-coil containing protein 1 pseudogene 1 [Source:HGNC Symbol;Acc:HGNC:44974]
+ENSG00000226482,ADIPOQ-AS1,lncRNA,ADIPOQ antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:40648]
+ENSG00000226542,,lncRNA,novel transcript
+ENSG00000227512,,lncRNA,novel transcript
+ENSG00000227676,LINC01068,lncRNA,long intergenic non-protein coding RNA 1068 [Source:HGNC Symbol;Acc:HGNC:49106]
+ENSG00000230943,LINC02541,lncRNA,long intergenic non-protein coding RNA 2541 [Source:HGNC Symbol;Acc:HGNC:53574]
+ENSG00000231754,,lncRNA,novel transcript
+ENSG00000231964,,lncRNA,novel transcript
+ENSG00000232216,IGHV3-43,IG_V_gene,immunoglobulin heavy variable 3-43 [Source:HGNC Symbol;Acc:HGNC:5604]
+ENSG00000233041,PHGR1,protein_coding,"proline, histidine and glycine rich 1 [Source:HGNC Symbol;Acc:HGNC:37226]"
+ENSG00000233682,FNDC1-AS1,lncRNA,FNDC1 antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:55706]
+ENSG00000234389,,lncRNA,novel transcript
+ENSG00000235410,FRMD4A-AS3,lncRNA,FRMD4A antisense RNA 3 [Source:HGNC Symbol;Acc:HGNC:58386]
+ENSG00000235959,,transcribed_processed_pseudogene,pseudogene similar to part of Cdon homolog (mouse) (CDON)
+ENSG00000236039,LINC02889,lncRNA,long intergenic non-protein coding RNA 2889 [Source:HGNC Symbol;Acc:HGNC:55071]
+ENSG00000236654,NREPP1,transcribed_processed_pseudogene,NREP pseudogene 1 [Source:HGNC Symbol;Acc:HGNC:58664]
+ENSG00000236958,,lncRNA,novel transcript
+ENSG00000237337,ELAVL4-AS1,lncRNA,ELAVL4 antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:40210]
+ENSG00000237807,LINC02984,lncRNA,long intergenic non-protein coding RNA 2984 [Source:HGNC Symbol;Acc:HGNC:56063]
+ENSG00000238171,,lncRNA,novel transcript
+ENSG00000239677,PDZRN3-AS1,lncRNA,PDZRN3 antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:40814]
+ENSG00000239715,,lncRNA,novel transcript
+ENSG00000239855,IGKV1-6,IG_V_gene,immunoglobulin kappa variable 1-6 [Source:HGNC Symbol;Acc:HGNC:5742]
+ENSG00000239961,LILRA4,protein_coding,leukocyte immunoglobulin like receptor A4 [Source:HGNC Symbol;Acc:HGNC:15503]
+ENSG00000240654,C1QTNF9,protein_coding,C1q and TNF related 9 [Source:HGNC Symbol;Acc:HGNC:28732]
+ENSG00000240671,IGKV1-8,IG_V_gene,immunoglobulin kappa variable 1-8 [Source:HGNC Symbol;Acc:HGNC:5743]
+ENSG00000240758,HILPDA-AS1,lncRNA,HILPDA antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:55641]
+ENSG00000240868,C1QTNF9-AS1,lncRNA,C1QTNF9 antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:39906]
+ENSG00000241351,IGKV3-11,IG_V_gene,immunoglobulin kappa variable 3-11 [Source:HGNC Symbol;Acc:HGNC:5815]
+ENSG00000242371,IGKV1-39,IG_V_gene,immunoglobulin kappa variable 1-39 [Source:HGNC Symbol;Acc:HGNC:5740]
+ENSG00000243290,IGKV1-12,IG_V_gene,immunoglobulin kappa variable 1-12 [Source:HGNC Symbol;Acc:HGNC:5730]
+ENSG00000243466,IGKV1-5,IG_V_gene,immunoglobulin kappa variable 1-5 [Source:HGNC Symbol;Acc:HGNC:5741]
+ENSG00000243649,CFB,protein_coding,complement factor B [Source:HGNC Symbol;Acc:HGNC:1037]
+ENSG00000244255,,protein_coding,novel complement component 2 (C2) and complement factor B (CFB) protein
+ENSG00000245688,,lncRNA,novel transcript
+ENSG00000246375,PPM1K-DT,lncRNA,PPM1K divergent transcript [Source:HGNC Symbol;Acc:HGNC:54093]
+ENSG00000246465,,lncRNA,novel transcript  LOC100506705
+ENSG00000248187,LINC03140,lncRNA,long intergenic non-protein coding RNA 3140 [Source:HGNC Symbol;Acc:HGNC:58127]
+ENSG00000248206,,lncRNA,novel transcript
+ENSG00000248431,,lncRNA,novel transcript
+ENSG00000249007,,lncRNA,novel transcript
+ENSG00000249460,LINC02500,lncRNA,long intergenic non-protein coding RNA 2500 [Source:HGNC Symbol;Acc:HGNC:53488]
+ENSG00000249816,LINC00964,lncRNA,long intergenic non-protein coding RNA 964 [Source:HGNC Symbol;Acc:HGNC:27226]
+ENSG00000249852,,TEC,TEC
+ENSG00000249859,PVT1,lncRNA,Pvt1 oncogene [Source:HGNC Symbol;Acc:HGNC:9709]
+ENSG00000250041,,lncRNA,novel transcript
+ENSG00000250072,SH3TC2-DT,lncRNA,SH3TC2 divergent transcript [Source:HGNC Symbol;Acc:HGNC:52905]
+ENSG00000250423,KIAA1210,protein_coding,KIAA1210 [Source:HGNC Symbol;Acc:HGNC:29218]
+ENSG00000250497,,lncRNA,novel transcript
+ENSG00000250519,,lncRNA,novel transcript
+ENSG00000250634,LINC01182,lncRNA,long intergenic non-protein coding RNA 1182 [Source:HGNC Symbol;Acc:HGNC:49564]
+ENSG00000251546,IGKV1D-39,IG_V_gene,immunoglobulin kappa variable 1D-39 [Source:HGNC Symbol;Acc:HGNC:5756]
+ENSG00000253395,LINC03044,lncRNA,long intergenic non-protein coding RNA 3044 [Source:HGNC Symbol;Acc:HGNC:56250]
+ENSG00000253525,CPP,processed_pseudogene,ceruloplasmin pseudogene [Source:HGNC Symbol;Acc:HGNC:2322]
+ENSG00000253858,KCNIP1-AS2,lncRNA,KCNIP1 antisense RNA 2 [Source:HGNC Symbol;Acc:HGNC:40709]
+ENSG00000254709,IGLL5,protein_coding,immunoglobulin lambda like polypeptide 5 [Source:HGNC Symbol;Acc:HGNC:38476]
+ENSG00000254760,SIGLEC10-AS2,lncRNA,SIGLEC10 antisense RNA 2 [Source:HGNC Symbol;Acc:HGNC:40718]
+ENSG00000255398,HCAR3,protein_coding,hydroxycarboxylic acid receptor 3 [Source:HGNC Symbol;Acc:HGNC:16824]
+ENSG00000255580,,lncRNA,novel transcript
+ENSG00000256249,,lncRNA,novel transcript
+ENSG00000256913,,processed_pseudogene,plakophilin 2 (PKP2) pseudogene
+ENSG00000257017,HP,protein_coding,haptoglobin [Source:HGNC Symbol;Acc:HGNC:5141]
+ENSG00000257335,MGAM,protein_coding,maltase-glucoamylase [Source:HGNC Symbol;Acc:HGNC:7043]
+ENSG00000257378,,lncRNA,"novel transcript, antisense to AQP5 and AQP2"
+ENSG00000259319,JDP2-AS1,lncRNA,JDP2 antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:55424]
+ENSG00000259392,,transcribed_processed_pseudogene,microtubule-associated protein 1 light chain 3 beta 2 (MAP1LC3B2) pseudogene
+ENSG00000260467,,lncRNA,"novel transcript, antisense to CCDC135 and GPR97"
+ENSG00000261245,,unprocessed_pseudogene,"integrin, alpha X (complement component 3 receptor 4 subunit) (ITGAX) pseudogene"
+ENSG00000261272,MUC22,protein_coding,mucin 22 [Source:HGNC Symbol;Acc:HGNC:39755]
+ENSG00000261405,CHEK2P6,transcribed_unprocessed_pseudogene,CHEK2 pseudogene 6 [Source:HGNC Symbol;Acc:HGNC:55703]
+ENSG00000262902,MTCO1P40,processed_pseudogene,MT-CO1 pseudogene 40 [Source:HGNC Symbol;Acc:HGNC:52105]
+ENSG00000263676,MIR4632,miRNA,microRNA 4632 [Source:HGNC Symbol;Acc:HGNC:41593]
+ENSG00000263860,,lncRNA,novel transcript
+ENSG00000265069,,lncRNA,"novel transcript, antisense to LAMA1"
+ENSG00000265142,MIR133A1HG,lncRNA,MIR133A1 host gene [Source:HGNC Symbol;Acc:HGNC:49594]
+ENSG00000266304,LIVAR,lncRNA,liver cell viability associated lncRNA [Source:HGNC Symbol;Acc:HGNC:53130]
+ENSG00000267405,,lncRNA,novel transcript
+ENSG00000267750,RUNDC3A-AS1,lncRNA,RUNDC3A antisense RNA 1 [Source:HGNC Symbol;Acc:HGNC:51344]
+ENSG00000268734,,lncRNA,novel transcript
+ENSG00000268812,LIF-AS2,lncRNA,LIF antisense RNA 2 [Source:HGNC Symbol;Acc:HGNC:28298]
+ENSG00000269720,CCDC194,protein_coding,coiled-coil domain containing 194 [Source:HGNC Symbol;Acc:HGNC:53438]
+ENSG00000269929,MIRLET7A1HG,lncRNA,miRlet-7a-1/let-7f-1/let-7d cluster host gene [Source:HGNC Symbol;Acc:HGNC:53970]
+ENSG00000271150,,transcribed_processed_pseudogene,"major histocompatibility complex, class I, F (HLA-F) pseudogene"
+ENSG00000271653,,lncRNA,novel transcript
+ENSG00000272087,,lncRNA,novel transcript
+ENSG00000272396,,lncRNA,"novel transcript, antisense to CD177"
+ENSG00000272601,EFCAB3P1,transcribed_unprocessed_pseudogene,EFCAB3 pseudogene 1 [Source:HGNC Symbol;Acc:HGNC:56232]
+ENSG00000273259,,protein_coding,novel protein
+ENSG00000274736,CCL23,protein_coding,C-C motif chemokine ligand 23 [Source:HGNC Symbol;Acc:HGNC:10622]
+ENSG00000275210,,lncRNA,novel transcript
+ENSG00000276758,,transcribed_unprocessed_pseudogene,"leukocyte immunoglobulin-like receptor, subfamily A member pseudogene"
+ENSG00000278275,,transcribed_processed_pseudogene,"protein tyrosine phosphatase type IVA, member 1 (PTP4A1) pseudogene"
+ENSG00000278456,,lncRNA,"novel transcript, antisense to ALDH1A3"
+ENSG00000278791,,miRNA,
+ENSG00000278934,,TEC,TEC
+ENSG00000279353,,TEC,TEC
+ENSG00000279841,,TEC,novel transcript
+ENSG00000279891,FLJ42393,TEC,uncharacterized LOC401105 [Source:NCBI gene (formerly Entrezgene);Acc:401105]
+ENSG00000281162,LINC01127,lncRNA,long intergenic non-protein coding RNA 1127 [Source:HGNC Symbol;Acc:HGNC:49292]
+ENSG00000283293,RN7SK,snRNA,RNA component of 7SK nuclear ribonucleoprotein [Source:HGNC Symbol;Acc:HGNC:10037]
+ENSG00000283706,PRSS50,protein_coding,serine protease 50 [Source:HGNC Symbol;Acc:HGNC:17910]
+ENSG00000283927,MIR133A1,miRNA,microRNA 133a-1 [Source:HGNC Symbol;Acc:HGNC:31517]
+ENSG00000284095,,TEC,TEC
+ENSG00000284453,MIR1-2,miRNA,microRNA 1-2 [Source:HGNC Symbol;Acc:HGNC:31500]
