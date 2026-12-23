@@ -1,5 +1,9 @@
 # Heart Tissue Gene Expression: Illness vs. Sudden Death
 
+**Author:** Muhammad Taha Sultan — BS Bioinformatics, Quaid-i-Azam University, Islamabad  
+[Website](https://muhammadtahasultan020.github.io) · [GitHub profile](https://github.com/MuhammadTahaSultan020)
+
+
 A real RNA-seq differential expression + machine learning project looking at whether gene expression in human heart tissue differs between people who died after a period of illness versus those who died suddenly or from causes unrelated to prolonged illness.
 
 ## Why I built this
@@ -51,8 +55,24 @@ See `environment_R.yml` and `environment_ml.yml` for the exact package setup.
 
 R, recount3, PyDESeq2, scikit-learn, pandas, pybiomart
 
+## Repository structure
+
+```text
+src/01_fetch_data.R          GTEx heart-tissue data acquisition via recount3
+src/02_prepare_and_deseq2.py Sample grouping, DESeq2 analysis, confound correction
+src/03_ml_classifier.py      Machine-learning classifiers and evaluation
+data/                        Sample metadata and train/test labels
+results/                     Significant genes, volcano plots, DESeq2 logs
+environment_R.yml            R environment
+environment_ml.yml           Python/ML environment
+```
+
 ## What I'd do differently / what's next
 
 - Try a non-linear model (random forest, gradient boosting) to see if the performance/interpretability trade-off holds
 - Look more carefully at the genes where the ML model and the DE analysis disagreed
 - Cross-check the specific gene findings against published cardiovascular transcriptomics literature
+
+---
+
+Part of the bioinformatics portfolio of **Muhammad Taha Sultan** (BS Bioinformatics, Quaid-i-Azam University, Islamabad). More projects: [https://muhammadtahasultan020.github.io](https://muhammadtahasultan020.github.io) · [github.com/MuhammadTahaSultan020](https://github.com/MuhammadTahaSultan020)
