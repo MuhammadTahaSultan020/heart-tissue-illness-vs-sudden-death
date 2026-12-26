@@ -15,7 +15,7 @@ I ended up using GTEx heart tissue data instead. GTEx isn't a disease study it's
 ## What I actually did
 
 1. **Pulled real data** — 942 real human heart tissue RNA-seq samples from GTEx, via the `recount3` R package.
-2. **Grouped samples** by Hardy Scale into two groups: sudden/healthy death (796 samples) vs. death after illness (145 samples).
+2. **Grouped samples** by Hardy Scale: Hardy 0–2 (796 samples: ventilator, violent/fast, or fast natural death) vs. Hardy 3–4 (145 samples: intermediate or slow death). One of the 942 downloaded samples had no Hardy score and was excluded, leaving 941 analysed. These are death-circumstance groups, not a clean healthy-versus-ill comparison — 510 samples in the Hardy 0–2 group were ventilator cases (Hardy 0).
 3. **Ran differential expression analysis** (DESeq2/PyDESeq2) to find genes that differ between the two groups.
 4. **Found and fixed a real confound** ischemic time (how long after death the tissue was collected) differed systematically between my two groups, and was inflating the results. I added it as a covariate in the model to correct for it.
 5. **Found and fixed a real data artifact** — some "significant" genes were actually just noise from a handful of outlier samples, caused by a gene filter that was too permissive. Tightened the filter and reran.
@@ -29,7 +29,7 @@ After all the corrections above, I ended up with **305 genes** that were both st
 
 Looking at what these genes actually are, a real pattern showed up: many of them are involved in **immune/inflammatory activity** (like CSF3R, LILRB3, ARG1) or are directly related to **hypoxia**  low oxygen  response (HILPDA is literally named for being hypoxia-inducible). That makes real biological sense: someone who dies after a prolonged illness plausibly has ongoing immune activity and periods of reduced oxygen delivery that someone who dies suddenly wouldn't have.
 
-For the machine learning part, I built three different models and got an honest, interesting result: there's a real trade-off between how well a model predicts the outcome and how well its important genes line up with the genes I'd already found meaningful biologically. My best-performing model (ROC-AUC 0.91) didn't rely heavily on the same genes that showed up as most biologically interpretable, while a version restricted to only the most biologically-grounded genes performed noticeably worse (ROC-AUC 0.83). I think this is a genuinely honest finding worth reporting rather than something to hide — the "best" model and the "most interpretable" model aren't always the same thing.
+For the machine learning part, I compared three logistic-regression variants. Because the 305 genes were selected using all 941 samples before the train/test split, the test ROC-AUC values below are optimistic and should be treated as exploratory rather than unbiased estimates of predictive performance. Age also differed between groups and was not adjusted for; only ischemic time was. In the current significant-gene files, the shrunk log2FoldChange sign corresponds to sudden_healthy relative to post_illness while the Wald statistic follows the opposite contrast, so negative LFC indicates higher expression in the Hardy 3–4 group — do not interpret the sign from the contrast label alone. I built three models and got an honest, interesting result: there's a real trade-off between how well a model predicts the outcome and how well its important genes line up with the genes I'd already found meaningful biologically. My best-performing model (ROC-AUC 0.91) didn't rely heavily on the same genes that showed up as most biologically interpretable, while a version restricted to only the most biologically-grounded genes performed noticeably worse (ROC-AUC 0.83). I think this is a genuinely honest finding worth reporting rather than something to hide — the "best" model and the "most interpretable" model aren't always the same thing.
 
 ## Important limitations, stated plainly
 
@@ -44,6 +44,10 @@ For the machine learning part, I built three different models and got an honest,
 Rscript src/01_fetch_data.R
 
 # Python environment (analysis)
+conda env create -f environment_R.yml
+conda activate cardio-rnaseq
+Rscript src/01_fetch_data.R
+conda env create -f environment_ml.yml
 conda activate cardio-ml
 python src/02_prepare_and_deseq2.py
 python src/03_ml_classifier.py
