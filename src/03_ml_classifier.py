@@ -1,59 +1,94 @@
+"""Step 3: leakage-free nested-CV classifier (Hardy 3-4 vs 1-2).
+
+Feature selection (top-k genes by |t-statistic| on log-normalised counts)
+and hyperparameter tuning (k, C) happen inside the cross-validation
+folds, so the out-of-fold AUC is an honest estimate. A covariates-only
+model (ischemic time, age, sex, sub-tissue) is reported as a baseline.
+Metrics are saved to results/ml_metrics.json.
 """
-Step 3: Build feature matrix from significant genes and train classifiers.
-Reports three models honestly, including a real performance/interpretability trade-off
-discovered during this project (see README).
-Requires the 'cardio-ml' conda environment.
-"""
-import pandas as pd
+import json, os, sys
 import numpy as np
-from sklearn.model_selection import train_test_split
+sys.path.insert(0, os.path.dirname(__file__))
+from common import load_metadata, load_read_counts
 from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import average_precision_score, balanced_accuracy_score, roc_auc_score
+from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import classification_report, roc_auc_score
 
-print("Loading significant genes and building normalized feature matrix...")
-sig = pd.read_csv("results/significant_genes_FINAL_v2.csv", index_col=0)
-counts = pd.read_csv("data/heart_counts.csv", index_col=0).T
-meta = pd.read_csv("data/heart_metadata.csv")
-meta = meta.dropna(subset=["gtex.dthhrdy"])
-meta["group"] = meta["gtex.dthhrdy"].apply(lambda x: "sudden_healthy" if x in [0, 1, 2] else "post_illness")
-meta = meta.set_index("external_id")
+RESULTS = os.path.join(os.path.dirname(__file__), "..", "results")
 
-sig_genes = [g for g in sig.index if g in counts.columns]
-counts_sig = counts.loc[meta.index, sig_genes]
+def t_rank(X, y):
+    a, b = X[y == 1], X[y == 0]
+    t = (a.mean(0) - b.mean(0)) / np.sqrt(a.var(0, ddof=1) / len(a) + b.var(0, ddof=1) / len(b) + 1e-12)
+    return np.argsort(-np.abs(t))
 
-# Median-of-ratios normalization + log2 transform
-log_counts = np.log(counts_sig.replace(0, np.nan))
-size_factors = np.exp(log_counts.sub(log_counts.mean(axis=0), axis=1).median(axis=1))
-X = np.log2(counts_sig.div(size_factors, axis=0) + 1)
-y = meta.loc[X.index, "group"].map({"post_illness": 1, "sudden_healthy": 0})
+def fit_pred(Xtr, ytr, Xte, k, C, cov_tr=None, cov_te=None):
+    rank = t_rank(Xtr, ytr)[:k]
+    scaler = StandardScaler().fit(Xtr[:, rank])
+    A, B = scaler.transform(Xtr[:, rank]), scaler.transform(Xte[:, rank])
+    if cov_tr is not None:
+        cs = StandardScaler().fit(cov_tr)
+        A = np.hstack([A, cs.transform(cov_tr)]); B = np.hstack([B, cs.transform(cov_te)])
+    clf = LogisticRegression(C=C, max_iter=1000, class_weight="balanced").fit(A, ytr)
+    return clf.predict_proba(B)[:, 1]
 
-print(f"Feature matrix: {X.shape}, class balance: {y.value_counts(normalize=True).to_dict()}")
+def nested(X, y, cov=None, seed=42):
+    outer = StratifiedKFold(5, shuffle=True, random_state=seed)
+    oof = np.zeros(len(y)); chosen = []
+    for tr, te in outer.split(X, y):
+        inner = StratifiedKFold(3, shuffle=True, random_state=seed)
+        best = None
+        for k in [50, 200, 500]:
+            for C in [0.01, 0.1, 1.0]:
+                aucs = [roc_auc_score(y[tr][ite], fit_pred(
+                    X[tr][itr], y[tr][itr], X[tr][ite], k, C,
+                    cov[tr][itr] if cov is not None else None,
+                    cov[tr][ite] if cov is not None else None))
+                    for itr, ite in inner.split(X[tr], y[tr])]
+                if best is None or np.mean(aucs) > best[0]:
+                    best = (float(np.mean(aucs)), k, C)
+        _, k, C = best
+        chosen.append({"k": k, "C": C, "inner_auc": best[0]})
+        oof[te] = fit_pred(X[tr], y[tr], X[te], k, C,
+                           cov[tr] if cov is not None else None,
+                           cov[te] if cov is not None else None)
+    fold_aucs = [float(roc_auc_score(y[te], oof[te])) for _, te in outer.split(X, y)]
+    return {"oof_auc": float(roc_auc_score(y, oof)),
+            "fold_auc_mean": float(np.mean(fold_aucs)), "fold_auc_sd": float(np.std(fold_aucs, ddof=1)),
+            "fold_aucs": fold_aucs,
+            "balanced_accuracy": float(balanced_accuracy_score(y, (oof >= 0.5).astype(int))),
+            "average_precision": float(average_precision_score(y, oof)), "chosen": chosen}, oof
 
-X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
-scaler = StandardScaler()
-X_train_s = scaler.fit_transform(X_train)
-X_test_s = scaler.transform(X_test)
+def main():
+    meta = load_metadata()
+    read_counts = load_read_counts(meta)
+    m = meta[meta.hardy >= 1].copy()
+    y = (m.hardy >= 3).astype(int).values
+    rc = read_counts[m.external_id]
+    rc = rc[(rc >= 10).sum(axis=1) >= int(0.5 * rc.shape[1])]
+    logrc = np.log(rc.replace(0, np.nan))
+    size_factors = np.exp(logrc.sub(logrc.mean(axis=1), axis=0).median(axis=0))
+    X = np.log2(rc.div(size_factors, axis=1) + 1).T.values.astype(np.float32)
+    cov = np.column_stack([m.ischemic.values, m.age.values,
+                           (m.sex == "female").astype(float),
+                           (m.tissue == "AtrialAppendage").astype(float)])
+    print(f"Feature matrix {X.shape}, prevalence {y.mean():.3f}")
+    results = {}
+    for name, use_cov in [("genes_only", False), ("genes_plus_covariates", True)]:
+        results[name], oof = nested(X, y, cov if use_cov else None)
+        np.save(os.path.join(RESULTS, f"oof_{name}.npy"), oof)
+        print(name, results[name]["oof_auc"])
+    outer = StratifiedKFold(5, shuffle=True, random_state=42)
+    oof = np.zeros(len(y))
+    for tr, te in outer.split(cov, y):
+        sc = StandardScaler().fit(cov[tr])
+        clf = LogisticRegression(C=1.0, max_iter=1000, class_weight="balanced").fit(sc.transform(cov[tr]), y[tr])
+        oof[te] = clf.predict_proba(sc.transform(cov[te]))[:, 1]
+    results["covariates_only"] = {"oof_auc": float(roc_auc_score(y, oof)),
+                                  "balanced_accuracy": float(balanced_accuracy_score(y, (oof >= 0.5).astype(int)))}
+    with open(os.path.join(RESULTS, "ml_metrics.json"), "w") as fh:
+        json.dump(results, fh, indent=2)
+    print(json.dumps(results, indent=2))
 
-print("\n=== Model 1: Standard logistic regression, all genes ===")
-m1 = LogisticRegression(max_iter=1000, class_weight="balanced", random_state=42)
-m1.fit(X_train_s, y_train)
-print(classification_report(y_test, m1.predict(X_test_s), target_names=["sudden_healthy", "post_illness"]))
-print("ROC-AUC:", roc_auc_score(y_test, m1.predict_proba(X_test_s)[:, 1]))
-
-print("\n=== Model 2: L1-regularized logistic regression (primary model) ===")
-m2 = LogisticRegression(max_iter=2000, class_weight="balanced", penalty="l1", solver="liblinear", C=0.1, random_state=42)
-m2.fit(X_train_s, y_train)
-print(classification_report(y_test, m2.predict(X_test_s), target_names=["sudden_healthy", "post_illness"]))
-print("ROC-AUC:", roc_auc_score(y_test, m2.predict_proba(X_test_s)[:, 1]))
-
-print("\n=== Model 3: Top-50 DE genes only (interpretability-focused) ===")
-top50 = sig.sort_values("padj").head(50).index.tolist()
-top50 = [g for g in top50 if g in X_train.columns]
-scaler3 = StandardScaler()
-X_train3 = scaler3.fit_transform(X_train[top50])
-X_test3 = scaler3.transform(X_test[top50])
-m3 = LogisticRegression(max_iter=1000, class_weight="balanced", random_state=42)
-m3.fit(X_train3, y_train)
-print(classification_report(y_test, m3.predict(X_test3), target_names=["sudden_healthy", "post_illness"]))
-print("ROC-AUC:", roc_auc_score(y_test, m3.predict_proba(X_test3)[:, 1]))
+if __name__ == "__main__":
+    main()

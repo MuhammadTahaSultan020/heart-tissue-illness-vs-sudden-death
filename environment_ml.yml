@@ -2,14 +2,12 @@ name: cardio-ml
 channels:
   - conda-forge
 dependencies:
-  - python=3.11
-  - pandas
-  - numpy
-  - scikit-learn
-  - matplotlib
-  - seaborn
-  - jupyter
+  - python=3.12
   - pip
   - pip:
-    - pydeseq2
-    - pybiomart
+      - numpy==2.5.5
+      - pandas==2.3.3
+      - scipy==1.18.1
+      - scikit-learn==1.10.0
+      - matplotlib==3.11.2
+      - pydeseq2==0.7.0

@@ -1,81 +1,146 @@
-# Heart Tissue Gene Expression: Illness vs. Sudden Death
+# Heart Tissue Gene Expression by Hardy Scale
 
-**Author:** Muhammad Taha Sultan — BS Bioinformatics, Quaid-i-Azam University, Islamabad  
-[Website](https://muhammadtahasultan020.github.io) · [GitHub profile](https://github.com/MuhammadTahaSultan020)
+**Author:** Muhammad Taha Sultan — BS Bioinformatics, Quaid-i-Azam University, Islamabad
+[Website](https://muhammadtahasultan020.github.io) · [GitHub profile](https://github.com/MuhammadTahaSultan020) · [ORCID](https://orcid.org/0009-0004-8849-6334)
 
+[![CI](https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death/actions/workflows/ci.yml/badge.svg)](https://github.com/MuhammadTahaSultan020/heart-tissue-illness-vs-sudden-death/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/python-3.12-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-A real RNA-seq differential expression + machine learning project looking at whether gene expression in human heart tissue differs between people who died after a period of illness versus those who died suddenly or from causes unrelated to prolonged illness.
+Does gene expression in human heart tissue differ between donors who died
+slowly after illness and donors who died quickly? This project tests that
+with GTEx heart RNA-seq (via recount3), using the **Hardy scale** of death
+circumstances, careful confounder adjustment, and a leakage-free
+nested-cross-validation classifier.
 
-## Why I built this
+## Hardy scale groups
 
-I wanted a real project combining wet-lab-style data (RNA-seq) with machine learning, using real public data rather than a toy dataset. I originally looked at a few different disease areas (COVID severity, liver cancer, long-COVID) but kept hitting real problems either the topic felt overdone, or the datasets turned out to be microarray or already-normalized data instead of raw counts, which doesn't work for proper differential expression analysis.
+| Hardy | Circumstances | n | Mean ischemic time |
+|---|---|---:|---:|
+| 0 | Ventilator case | 510 | 298 min |
+| 1 | Violent / fast death | 41 | 950 min |
+| 2 | Fast natural death | 245 | 911 min |
+| 3 | Intermediate death | 54 | 806 min |
+| 4 | Slow death | 91 | 834 min |
 
-I ended up using GTEx heart tissue data instead. GTEx isn't a disease study it's a large reference dataset of tissue samples from deceased donors — but it comes with a real, useful clinical variable: the **Hardy Scale**, which classifies the circumstances of each donor's death (from sudden/violent death to prolonged death after illness). This turned out to be a genuinely usable, published-precedent way to study illness-related biological signatures in heart tissue.
+942 samples were downloaded; **1 sample has no Hardy score, leaving 941**
+with a recorded category. Hardy 0 ventilator cases are the majority and
+differ systematically from every other group (ischemic time, death
+circumstances), so they are **excluded from the primary analysis** and
+only included in a sensitivity analysis.
 
-## What I actually did
+- **Primary:** Hardy 3–4 (slow/intermediate, n=145) vs Hardy 1–2 (fast, n=286)
+- **Sensitivity:** Hardy 3–4 (n=145) vs Hardy 0–2 (n=796), the original grouping
 
-1. **Pulled real data** — 942 real human heart tissue RNA-seq samples from GTEx, via the `recount3` R package.
-2. **Grouped samples** by Hardy Scale: Hardy 0–2 (796 samples: ventilator, violent/fast, or fast natural death) vs. Hardy 3–4 (145 samples: intermediate or slow death). One of the 942 downloaded samples had no Hardy score and was excluded, leaving 941 analysed. These are death-circumstance groups, not a clean healthy-versus-ill comparison — 510 samples in the Hardy 0–2 group were ventilator cases (Hardy 0).
-3. **Ran differential expression analysis** (DESeq2/PyDESeq2) to find genes that differ between the two groups.
-4. **Found and fixed a real confound** ischemic time (how long after death the tissue was collected) differed systematically between my two groups, and was inflating the results. I added it as a covariate in the model to correct for it.
-5. **Found and fixed a real data artifact** — some "significant" genes were actually just noise from a handful of outlier samples, caused by a gene filter that was too permissive. Tightened the filter and reran.
-6. **Applied LFC shrinkage** to correct unstable, biologically implausible fold-change estimates (I noticed some genes showing fold-changes of a million-fold or more, which isn't real biology).
-7. **Mapped the final gene list to real gene names** and checked whether the results made biological sense.
-8. **Built a machine learning classifier** to test whether these genes could actually predict which group a sample belonged to.
+![Covariate balance by Hardy scale](results/covariate_balance.png)
 
-## What I found
+## Methods in brief
 
-After all the corrections above, I ended up with **305 genes** that were both statistically significant and showed a real, meaningful effect size — not just noise.
+- **Counts:** recount3 GTEx HEART gene-level data. recount3 `gene_sums`
+  are base-pair **coverage sums, not read counts**; they are divided by
+  each sample's average mapped read length to put them on read scale
+  (median library ≈ 40.0M reads, vs ≈ 6.02B coverage units unscaled).
+  An earlier version of this project fed coverage sums into DESeq2 and
+  grouped Hardy 0–2 as "sudden/healthy"; both are fixed here.
+- **Differential expression:** PyDESeq2, genes with ≥10 read counts in
+  ≥50% of samples, design `~ ischemic time + age + sex + heart sub-tissue
+  + group`. Age is the GTEx bracket midpoint; sub-tissue is left
+  ventricle (n=492) vs atrial appendage (n=450). Positive
+  log2FoldChange = higher in Hardy 3–4. LFC shrinkage uses the same
+  coefficient as the contrast (shrunk vs unshrunk sign agreement: 100%
+  primary, >99.99% sensitivity).
+- **Machine learning:** logistic regression on log-normalised counts with
+  **nested cross-validation** — gene selection (top-k by |t|) and tuning
+  of k and C happen inside the folds. A covariates-only baseline is
+  reported for comparison. Metrics are saved in `results/ml_metrics.json`.
 
-Looking at what these genes actually are, a real pattern showed up: many of them are involved in **immune/inflammatory activity** (like CSF3R, LILRB3, ARG1) or are directly related to **hypoxia**  low oxygen  response (HILPDA is literally named for being hypoxia-inducible). That makes real biological sense: someone who dies after a prolonged illness plausibly has ongoing immune activity and periods of reduced oxygen delivery that someone who dies suddenly wouldn't have.
+## Results
 
-For the machine learning part, I compared three logistic-regression variants. Because the 305 genes were selected using all 941 samples before the train/test split, the test ROC-AUC values below are optimistic and should be treated as exploratory rather than unbiased estimates of predictive performance. Age also differed between groups and was not adjusted for; only ischemic time was. In the current significant-gene files, the shrunk log2FoldChange sign corresponds to sudden_healthy relative to post_illness while the Wald statistic follows the opposite contrast, so negative LFC indicates higher expression in the Hardy 3–4 group — do not interpret the sign from the contrast label alone. I built three models and got an honest, interesting result: there's a real trade-off between how well a model predicts the outcome and how well its important genes line up with the genes I'd already found meaningful biologically. My best-performing model (ROC-AUC 0.91) didn't rely heavily on the same genes that showed up as most biologically interpretable, while a version restricted to only the most biologically-grounded genes performed noticeably worse (ROC-AUC 0.83). I think this is a genuinely honest finding worth reporting rather than something to hide — the "best" model and the "most interpretable" model aren't always the same thing.
+| Analysis | Genes tested | padj < 0.05 | padj < 0.05 and \|shrunk LFC\| > 1 |
+|---|---:|---:|---:|
+| Primary (3–4 vs 1–2) | 21,185 | 11,932 | **220** (122 up, 98 down in slow death) |
+| Sensitivity (3–4 vs 0–2) | 21,193 | 13,146 | **102** (69 up, 33 down) |
 
-## Important limitations, stated plainly
+73 of the significant genes are shared between the two analyses. The
+many small-effect padj-significant genes are a reminder that with
+hundreds of samples, statistical significance alone is not biological
+importance — hence the effect-size threshold.
 
-- This is **not** a clinical diagnostic tool and doesn't prove causation.
-- "Post-illness death" is a proxy based on death circumstances, not a specific disease diagnosis.
-- The dataset, while real and substantial (941 samples), is still an observational comparison, not a controlled clinical study.
+Top primary genes include inflammatory/immune genes higher in slow
+death (RARRES1, SIGLEC10, CHI3L1, IL1R2, CD163, SERPINA3, PLA2G2A) and
+genes lower in slow death such as NREP, FNDC1 and SCN4B. Full annotated
+tables: [`results/de_primary_all_genes.csv`](results/de_primary_all_genes.csv),
+[`results/significant_genes_primary.csv`](results/significant_genes_primary.csv).
 
-## How to run it
+![Volcano plot, primary analysis](results/volcano_primary.png)
+![Largest-effect significant genes](results/top_genes.png)
+![PCA of log-normalised counts](results/pca.png)
+
+### Nested-CV classification (Hardy 3–4 vs 1–2)
+
+| Features | Out-of-fold AUC | Fold AUC mean ± SD | Balanced accuracy |
+|---|---:|---:|---:|
+| Genes only | **0.897** | 0.911 ± 0.025 | 0.828 |
+| Genes + covariates | 0.888 | 0.906 ± 0.028 | 0.833 |
+| Covariates only | 0.630 | — | 0.601 |
+
+Expression carries real signal about death circumstances beyond age,
+sex, ischemic time and sub-tissue — but this is an observational
+association in post-mortem tissue, not a diagnostic or causal claim.
+
+![Nested-CV ROC](results/roc_nested_cv.png)
+
+## Limitations, stated plainly
+
+- Hardy category is a proxy for death circumstances, not a disease
+  diagnosis; "slow death" mixes many underlying conditions.
+- GTEx is observational and post-mortem; ischemic time, agonal state
+  and cause of death can all leave expression signatures.
+- Age is only available in brackets; residual confounding is possible.
+- Read counts are approximated from coverage sums (recount3), not
+  counted directly from alignments.
+
+## How to run
 
 ```bash
-# R environment (data acquisition)
-Rscript src/01_fetch_data.R
-
-# Python environment (analysis)
-conda env create -f environment_R.yml
-conda activate cardio-rnaseq
-Rscript src/01_fetch_data.R
-conda env create -f environment_ml.yml
-conda activate cardio-ml
-python src/02_prepare_and_deseq2.py
-python src/03_ml_classifier.py
+pip install -r requirements.txt        # pinned versions used for the results above
+python src/02_prepare_and_deseq2.py    # downloads recount3 data to data/raw/, runs DE
+python src/03_ml_classifier.py         # nested-CV classifier, writes results/ml_metrics.json
+python src/04_annotate_and_plot.py     # volcano / top genes / covariate figures
 ```
 
-See `environment_R.yml` and `environment_ml.yml` for the exact package setup.
+Optional R route for data acquisition (recount3 pinned in
+`environment_R.yml`):
 
-## Tools used
+```bash
+conda env create -f environment_R.yml
+conda activate cardio-rnaseq
+Rscript src/01_fetch_data.R            # exports read-scale counts + sessionInfo
+```
 
-R, recount3, PyDESeq2, scikit-learn, pandas, pybiomart
+Smoke tests: `python -m pytest tests/ -q`
 
 ## Repository structure
 
 ```text
-src/01_fetch_data.R          GTEx heart-tissue data acquisition via recount3
-src/02_prepare_and_deseq2.py Sample grouping, DESeq2 analysis, confound correction
-src/03_ml_classifier.py      Machine-learning classifiers and evaluation
-data/                        Sample metadata and train/test labels
-results/                     Significant genes, volcano plots, DESeq2 logs
-environment_R.yml            R environment
-environment_ml.yml           Python/ML environment
+src/common.py                  recount3 download, read-count conversion, annotation
+src/01_fetch_data.R            optional R/recount3 acquisition (read-scale counts)
+src/02_prepare_and_deseq2.py   primary + sensitivity differential expression
+src/03_ml_classifier.py        nested-CV classifier + covariates baseline
+src/04_annotate_and_plot.py    figures from result tables
+data/heart_metadata.csv        942 samples: Hardy, ischemic time, age, sex, sub-tissue, RIN
+results/                       DE tables, metrics JSON, figures
+tests/test_smoke.py            metadata/result consistency tests (run in CI)
+requirements.txt               pinned Python dependencies
+environment_ml.yml             conda equivalent
+environment_R.yml              pinned R + recount3 (bioconductor-recount3 1.16.0)
 ```
 
-## What I'd do differently / what's next
+## Citation
 
-- Try a non-linear model (random forest, gradient boosting) to see if the performance/interpretability trade-off holds
-- Look more carefully at the genes where the ML model and the DE analysis disagreed
-- Cross-check the specific gene findings against published cardiovascular transcriptomics literature
+See [`CITATION.cff`](CITATION.cff). Data: GTEx via recount3
+(Collado-Torres et al., *Nature Biotechnology* 2021); GENCODE v26
+annotation as distributed by recount3.
 
 ---
 

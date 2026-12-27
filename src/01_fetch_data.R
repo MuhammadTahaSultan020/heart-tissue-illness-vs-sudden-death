@@ -1,27 +1,31 @@
 #!/usr/bin/env Rscript
-# Step 1: Pull real GTEx heart RNA-seq data via recount3, export to CSV for Python
-# Requires: R with recount3 installed (see project README for setup notes)
-
-options(download.file.method = "libcurl")
-options(timeout = 300)
+# Step 1 (R route): pull GTEx heart RNA-seq data via recount3 and export
+# READ-SCALE counts + metadata for Python.
+#
+# Important: recount3's `raw_counts` assay is base-pair coverage sums, not
+# read counts. compute_read_counts() divides by each sample's average
+# mapped read length. Feeding coverage sums straight into DESeq2 inflates
+# library sizes ~150x in GTEx and overstates precision.
+# The Python pipeline (src/02) downloads the same recount3 files directly,
+# so this R step is optional; it is kept for users who prefer R.
+options(timeout = 600)
 library(recount3)
 
-cat("Fetching project list...\n")
 human_projects <- available_projects()
 heart_info <- subset(human_projects, file_source == "gtex" & project == "HEART")
-
-cat("Downloading real GTEx heart tissue data (942 samples)...\n")
 heart_rse <- create_rse(heart_info)
 
-cat("Saving raw R object...\n")
-saveRDS(heart_rse, "data/heart_rse.rds")
+dir.create("data/raw", showWarnings = FALSE, recursive = TRUE)
+saveRDS(heart_rse, "data/raw/heart_rse.rds")
 
-cat("Exporting raw counts and metadata to CSV for Python...\n")
-counts <- assay(heart_rse, "raw_counts")
-write.csv(counts, "data/heart_counts.csv")
+read_counts <- compute_read_counts(heart_rse)
+write.csv(round(read_counts), "data/raw/heart_read_counts.csv")
 
 meta <- as.data.frame(colData(heart_rse))
-meta_small <- meta[, c("external_id", "gtex.dthhrdy", "gtex.smtsisch", "gtex.age", "gtex.sex")]
-write.csv(meta_small, "data/heart_metadata.csv", row.names = FALSE)
+keep <- intersect(c("external_id", "gtex.dthhrdy", "gtex.smtsisch",
+                    "gtex.age", "gtex.sex", "gtex.smtsd", "gtex.smrin"), colnames(meta))
+meta_small <- meta[, keep]
+write.csv(meta_small, "data/heart_metadata_r.csv", row.names = FALSE)
 
-cat("Done. Counts:", dim(counts), "| Metadata:", dim(meta_small), "\n")
+cat("Read counts:", dim(read_counts), "| Metadata:", dim(meta_small), "\n")
+writeLines(capture.output(sessionInfo()), "results/r_session_info.txt")

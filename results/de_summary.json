@@ -1,0 +1,28 @@
+{
+  "primary_hardy34_vs_12": {
+    "n": 431,
+    "groups": {
+      "fast": 286,
+      "slow": 145
+    },
+    "genes_tested": 21185,
+    "padj05": 11932,
+    "sig_lfc1": 220,
+    "up_in_slow": 122,
+    "down_in_slow": 98,
+    "sign_agreement": 1.0
+  },
+  "sensitivity_hardy34_vs_012": {
+    "n": 941,
+    "groups": {
+      "fast": 796,
+      "slow": 145
+    },
+    "genes_tested": 21193,
+    "padj05": 13146,
+    "sig_lfc1": 102,
+    "up_in_slow": 69,
+    "down_in_slow": 33,
+    "sign_agreement": 0.9999528146085972
+  }
+}
